@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Mother's Day Games</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:Arial,sans-serif;
+      background:linear-gradient(to right,#ffdde1,#fad0c4);
+      min-height:100vh;
+      overflow-x:hidden;
+      padding:30px;
+      color:#333;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:auto;
+    }
+
+    h1{
+      text-align:center;
+      color:#e91e63;
+      margin-bottom:10px;
+      font-size:45px;
+    }
+
+    .subtitle{
+      text-align:center;
+      margin-bottom:30px;
+      color:#666;
+      font-size:18px;
+    }
+
+    /* =========================
+       SCORE BOXES
+    ========================== */
+
+    .stats{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+      margin-bottom:30px;
+    }
+
+    .stat-box{
+      background:white;
+      padding:20px;
+      border-radius:20px;
+      min-width:120px;
+      text-align:center;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .stat-value{
+      font-size:30px;
+      font-weight:bold;
+      color:#e91e63;
+    }
+
+    /* =========================
+       TABS
+    ========================== */
+
+    .tabs{
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    .tab-btn{
+      padding:14px 25px;
+      border:none;
+      border-radius:30px;
+      margin:10px;
+      cursor:pointer;
+      font-size:17px;
+      background:white;
+      transition:0.3s;
+    }
+
+    .tab-btn.active{
+      background:#e91e63;
+      color:white;
+    }
+
+    /* =========================
+       PANELS
+    ========================== */
+
+    .panel{
+      display:none;
+      background:white;
+      padding:30px;
+      border-radius:25px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .panel.active{
+      display:block;
+    }
+
+    /* =========================
+       MEMORY GAME
+    ========================== */
+
+    #memory-grid{
+      display:grid;
+      gap:12px;
+      justify-content:center;
+      margin-top:25px;
+    }
+
+    .mem-card{
+      width:80px;
+      height:80px;
+      position:relative;
+      transform-style:preserve-3d;
+      transition:0.5s;
+      cursor:pointer;
+    }
+
+    .mem-card.flipped{
+      transform:rotateY(180deg);
+    }
+
+    .mem-card-face{
+      position:absolute;
+      width:100%;
+      height:100%;
+      border-radius:15px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:35px;
+      backface-visibility:hidden;
+    }
+
+    .mem-card-back{
+      background:#e91e63;
+      color:white;
+    }
+
+    .mem-card-front{
+      background:white;
+      border:3px solid #e91e63;
+      transform:rotateY(180deg);
+    }
+
+    .matched{
+      opacity:0.5;
+    }
+
+    /* =========================
+       WORD GAME
+    ========================== */
+
+    #word-clue{
+      text-align:center;
+      margin-bottom:20px;
+      font-size:22px;
+    }
+
+    .word-blanks{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:25px;
+    }
+
+    .letter-box{
+      width:60px;
+      height:60px;
+      border:3px solid #e91e63;
+      border-radius:12px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:28px;
+      font-weight:bold;
+      background:#fff0f5;
+      color:#e91e63;
+    }
+
+    .letter-choices{
+      text-align:center;
+    }
+
+    .letter-choice{
+      padding:12px 18px;
+      margin:8px;
+      border:none;
+      border-radius:12px;
+      background:#f8bbd0;
+      cursor:pointer;
+      font-size:20px;
+      transition:0.3s;
+    }
+
+    .letter-choice:hover{
+      background:#e91e63;
+      color:white;
+    }
+
+    .letter-choice:disabled{
+      background:#ddd;
+      color:#999;
+      cursor:not-allowed;
+    }
+
+    /* =========================
+       BUTTONS
+    ========================== */
+
+    .btn{
+      padding:14px 25px;
+      border:none;
+      border-radius:30px;
+      background:#e91e63;
+      color:white;
+      cursor:pointer;
+      font-size:16px;
+      margin-top:20px;
+    }
+
+    .btn:hover{
+      background:#c2185b;
+    }
+
+    /* =========================
+       TOAST
+    ========================== */
+
+    #toast{
+      position:fixed;
+      bottom:20px;
+      left:50%;
+      transform:translateX(-50%);
+      background:#e91e63;
+      color:white;
+      padding:15px 25px;
+      border-radius:30px;
+      opacity:0;
+      transition:0.3s;
+      z-index:9999;
+    }
+
+    #toast.show{
+      opacity:1;
+    }
+
+    /* =========================
+       PETALS
+    ========================== */
+
+    .petal{
+      position:fixed;
+      top:-50px;
+      pointer-events:none;
+      animation:fall linear forwards;
+      z-index:999;
+    }
+
+    @keyframes fall{
+      to{
+        transform:translateY(110vh) rotate(360deg);
+      }
+    }
+    /* ================= HOME BOX ================= */
+
+.home-box {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+  padding: 12px 18px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  text-align: center;
+  z-index: 10000;
+  transition: 0.3s;
+}
+
+.home-box:hover {
+  transform: scale(1.05);
+}
+
+.home-box-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 6px;
+  font-family: Arial, sans-serif;
+}
+
+.home-box a {
+  display: inline-block;
+  text-decoration: none;
+  background: white;
+  color: #e91e63;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.home-box a:hover {
+  background: #ffe0e6;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>💖 Mother's Day Games 💖</h1>
+
+    <p class="subtitle">
+      Play sweet games made with love for Mom 🌸
+    </p>
+
+    <!-- SCORE -->
+
+    <div class="stats">
+
+      <div class="stat-box">
+        <div class="stat-value" id="score-display">0</div>
+        <div>Hearts</div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-value" id="level-display">1</div>
+        <div>Level</div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-value" id="streak-display">0</div>
+        <div>Streak</div>
+      </div>
+
+    </div>
+
+    <!-- TABS -->
+
+    <div class="tabs">
+
+      <button class="tab-btn active"
+        id="memory-tab"
+        onclick="switchTab('memory')">
+        🧠 Memory Game
+      </button>
+
+      <button class="tab-btn"
+        id="word-tab"
+        onclick="switchTab('word')">
+        💌 Word Game
+      </button>
+
+    </div>
+
+    <!-- =========================
+         MEMORY GAME
+    ========================== -->
+
+    <div class="panel active" id="memory-panel">
+
+      <h2 style="text-align:center;">
+        Match the Cards 💕
+      </h2>
+
+      <div style="text-align:center;margin-top:20px;">
+
+        <button class="btn"
+          onclick="startMemory(4)">
+          Easy
+        </button>
+
+        <button class="btn"
+          onclick="startMemory(5)">
+          Medium
+        </button>
+
+        <button class="btn"
+          onclick="startMemory(6)">
+          Hard
+        </button>
+
+      </div>
+
+      <div id="memory-grid"></div>
+
+      <p id="mem-status"
+        style="text-align:center;margin-top:20px;">
+      </p>
+
+    </div>
+
+    <!-- =========================
+         WORD GAME
+    ========================== -->
+
+    <div class="panel" id="word-panel">
+
+      <p id="word-clue">
+        Guess the loving word 💕
+      </p>
+
+      <div class="word-blanks"
+        id="word-blanks">
+      </div>
+
+      <div class="letter-choices"
+        id="letter-choices">
+      </div>
+
+      <p id="word-feedback"
+        style="text-align:center;margin-top:20px;">
+      </p>
+
+      <div style="text-align:center;">
+
+        <button class="btn"
+          id="next-btn"
+          onclick="nextWord()"
+          style="display:none;">
+          Next Word ➜
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- TOAST -->
+
+  <div id="toast"></div>
+
+  <script>
+
+    /* =========================
+       FLOATING PETALS
+    ========================== */
+
+    const PETALS = ['🌸','🌺','🌷','🌹'];
+
+    function spawnPetal(){
+
+      const el = document.createElement('div');
+
+      el.className = 'petal';
+
+      el.textContent =
+        PETALS[Math.floor(Math.random()*PETALS.length)];
+
+      el.style.left =
+        Math.random()*100 + 'vw';
+
+      el.style.fontSize =
+        (1 + Math.random()*1.5) + 'rem';
+
+      el.style.animationDuration =
+        (5 + Math.random()*5) + 's';
+
+      document.body.appendChild(el);
+
+      setTimeout(()=>{
+        el.remove();
+      },10000);
+    }
+
+    setInterval(spawnPetal,700);
+
+    /* =========================
+       SCORE SYSTEM
+    ========================== */
+
+    let score = 0;
+    let level = 1;
+    let streak = 0;
+
+    function addScore(points){
+
+      score += points;
+
+      streak++;
+
+      if(score >= level*20){
+
+        level++;
+
+        
+      }
+
+      updateUI();
+    }
+
+    function updateUI(){
+
+      document.getElementById('score-display')
+        .textContent = score;
+
+      document.getElementById('level-display')
+        .textContent = level;
+
+      document.getElementById('streak-display')
+        .textContent = streak;
+    }
+
+    /* =========================
+       TOAST
+    ========================== */
+
+    function showToast(msg){
+
+      const t =
+        document.getElementById('toast');
+
+      t.textContent = msg;
+
+      t.classList.add('show');
+
+      setTimeout(()=>{
+        t.classList.remove('show');
+      },3000);
+    }
+
+    /* =========================
+       TAB SWITCH
+    ========================== */
+
+    function switchTab(tab){
+
+      document.querySelectorAll('.panel')
+        .forEach(p=>{
+          p.classList.remove('active');
+        });
+
+      document.querySelectorAll('.tab-btn')
+        .forEach(b=>{
+          b.classList.remove('active');
+        });
+
+      document.getElementById(tab + '-panel')
+        .classList.add('active');
+
+      document.getElementById(tab + '-tab')
+        .classList.add('active');
+    }
+
+    /* =========================
+       MEMORY GAME
+    ========================== */
+
+    const MEMORY_EMOJIS = [
+      '💖','🌸','🎀','👑',
+      '🌺','🌹','💐','🌼',
+      '🩷','🌷','🤍','💝'
+    ];
+
+    let memCards = [];
+    let memFlipped = [];
+    let memMatched = 0;
+    let memLocked = false;
+    let memCols = 4;
+    let memMoves = 0;
+
+    function startMemory(cols){
+
+      memCols = cols;
+
+      memFlipped = [];
+      memMatched = 0;
+      memLocked = false;
+      memMoves = 0;
+
+      const rows = 4;
+
+      const pairs =
+        (cols * rows) / 2;
+
+      const chosen =
+        MEMORY_EMOJIS.slice(0,pairs);
+
+      memCards =
+        shuffle([...chosen,...chosen]);
+
+      renderMemory();
+
+      document.getElementById('mem-status')
+        .textContent =
+        `Moves: 0 | Matched: 0 / ${pairs}`;
+    }
+
+    function renderMemory(){
+
+      const grid =
+        document.getElementById('memory-grid');
+
+      grid.innerHTML = '';
+
+      grid.style.gridTemplateColumns =
+        `repeat(${memCols},80px)`;
+
+      memCards.forEach((emoji)=>{
+
+        const card =
+          document.createElement('div');
+
+        card.className = 'mem-card';
+
+        card.innerHTML = `
+          <div class="mem-card-face mem-card-back">
+            💖
+          </div>
+
+          <div class="mem-card-face mem-card-front">
+            ${emoji}
+          </div>
+        `;
+
+        card.onclick =
+          ()=>flipCard(card,emoji);
+
+        grid.appendChild(card);
+      });
+    }
+
+    function flipCard(card,emoji){
+
+      if(
+        memLocked ||
+        card.classList.contains('flipped') ||
+        card.classList.contains('matched')
+      ) return;
+
+      card.classList.add('flipped');
+
+      memFlipped.push({
+        card,
+        emoji
+      });
+
+      if(memFlipped.length === 2){
+
+        memMoves++;
+
+        memLocked = true;
+
+        const [a,b] = memFlipped;
+
+        if(a.emoji === b.emoji){
+
+          a.card.classList.add('matched');
+          b.card.classList.add('matched');
+
+          memMatched++;
+
+          addScore(3);
+
+          memFlipped = [];
+
+          memLocked = false;
+
+          const pairs =
+            (memCols*4)/2;
+
+          document.getElementById('mem-status')
+            .textContent =
+            `Moves: ${memMoves} | Matched: ${memMatched} / ${pairs}`;
+
+          if(memMatched === pairs){
+
+            showToast("🎉 Memory Game Completed!");
+          }
+
+        }else{
+
+          setTimeout(()=>{
+
+            a.card.classList.remove('flipped');
+            b.card.classList.remove('flipped');
+
+            memFlipped = [];
+
+            memLocked = false;
+
+          },900);
+        }
+      }
+    }
+
+    /* =========================
+       WORD GAME
+    ========================== */
+
+    const WORDS = [
+      "MOTHER",
+      "LOVE",
+      "SMILE",
+      "HEART",
+      "FLOWER",
+      "HUG",
+      "CARING",
+      "FAMILY"
+    ];
+
+    let currentWord = '';
+    let guessed = [];
+
+    function initWord(){
+
+      currentWord =
+        WORDS[Math.floor(Math.random()*WORDS.length)];
+
+      guessed =
+        new Array(currentWord.length).fill('');
+
+      document.getElementById('word-feedback')
+        .textContent = '';
+
+      document.getElementById('next-btn')
+        .style.display = 'none';
+
+      renderWordBoxes();
+
+      renderChoices();
+    }
+
+    function renderWordBoxes(){
+
+      const blanks =
+        document.getElementById('word-blanks');
+
+      blanks.innerHTML = '';
+
+      guessed.forEach(letter=>{
+
+        const box =
+          document.createElement('div');
+
+        box.className = 'letter-box';
+
+        box.textContent = letter;
+
+        blanks.appendChild(box);
+      });
+    }
+
+    function renderChoices(){
+
+      const choices =
+        document.getElementById('letter-choices');
+
+      choices.innerHTML = '';
+
+      let letters =
+        [...new Set(currentWord.split(''))];
+
+      letters = shuffle(letters);
+
+      letters.forEach(ch=>{
+
+        const btn =
+          document.createElement('button');
+
+        btn.className = 'letter-choice';
+
+        btn.textContent = ch;
+
+        btn.onclick =
+          ()=>guess(ch,btn);
+
+        choices.appendChild(btn);
+      });
+    }
+
+    function guess(ch,btn){
+
+      btn.disabled = true;
+
+      let found = false;
+
+      for(let i=0;i<currentWord.length;i++){
+
+        if(currentWord[i] === ch){
+
+          guessed[i] = ch;
+
+          found = true;
+        }
+      }
+
+      renderWordBoxes();
+
+      if(found){
+
+        addScore(2);
+
+      }else{
+
+        streak = 0;
+
+        updateUI();
+      }
+
+      if(!guessed.includes('')){
+
+        addScore(10);
+
+        document.getElementById('word-feedback')
+          .textContent =
+          "🎉 Great Job!";
+
+        document.getElementById('next-btn')
+          .style.display =
+          'inline-block';
+      }
+    }
+
+    function nextWord(){
+
+      initWord();
+    }
+
+    /* =========================
+       SHUFFLE
+    ========================== */
+
+    function shuffle(arr){
+
+      return arr.sort(()=>{
+        return Math.random() - 0.5;
+      });
+    }
+
+    /* =========================
+       START GAMES
+    ========================== */
+
+    startMemory(4);
+
+    initWord();
+
+  </script>
+
+<!-- HOME BOX -->
+<div class="home-box">
+  <div class="home-box-title">🏠 Home</div>
+  <a href="index.html">Go Back</a>
+</div>
+
+</body>
+
+</html>

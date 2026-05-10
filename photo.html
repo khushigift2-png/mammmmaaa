@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Heart Emoji Surprise 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      min-height:100vh;
+      background:linear-gradient(to bottom,#ffd6e7,#ffffff);
+      overflow:hidden;
+      position:relative;
+    }
+
+    h1{
+      text-align:center;
+      margin-top:20px;
+      color:#e91e63;
+      font-size:40px;
+    }
+
+    /* ================= MAIN AREA ================= */
+    .main{
+      position:relative;
+      width:100%;
+      height:100vh;
+    }
+
+    /* ================= HEARTS ================= */
+    .heart{
+      position:absolute;
+      font-size:70px;
+      cursor:pointer;
+      animation:float 3s ease-in-out infinite;
+      transition:0.3s;
+    }
+
+    .heart:hover{
+      transform:scale(1.2);
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-20px);}
+    }
+
+    /* POSITIONS */
+    .h1{top:120px;left:10%;}
+    .h2{top:250px;left:30%;}
+    .h3{top:100px;right:20%;}
+    .h4{bottom:180px;left:20%;}
+    .h5{bottom:150px;right:15%;}
+    .h6{top:350px;right:35%;}
+    .h7{top:180px;left:50%;}
+    .h8{bottom:120px;left:45%;}
+
+    /* ================= HOME BOX (BOTTOM SMALL) ================= */
+    .home-box{
+      position:fixed;
+      bottom:15px;
+      left:50%;
+      transform:translateX(-50%);
+      background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
+      padding:10px 15px;
+      border-radius:12px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+      text-align:center;
+      font-size:13px;
+      color:white;
+      transition:0.3s;
+    }
+
+    .home-box:hover{
+      transform:translateX(-50%) scale(1.05);
+    }
+
+    .home-box a{
+      display:inline-block;
+      margin-top:5px;
+      text-decoration:none;
+      background:white;
+      color:#ff4d6d;
+      padding:6px 12px;
+      border-radius:20px;
+      font-weight:600;
+      font-size:12px;
+    }
+
+    .home-box a:hover{
+      background:#ffe0e6;
+    }
+
+    /* ================= MODAL ================= */
+    .modal{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.7);
+      justify-content:center;
+      align-items:center;
+      z-index:1000;
+    }
+
+    .modal-content{
+      background:white;
+      width:90%;
+      max-width:500px;
+      padding:25px;
+      border-radius:20px;
+      text-align:center;
+      animation:popup 0.3s ease;
+    }
+
+    @keyframes popup{
+      from{transform:scale(0.5);opacity:0;}
+      to{transform:scale(1);opacity:1;}
+    }
+
+    .close-btn{
+      position:absolute;
+      top:10px;
+      right:20px;
+      font-size:35px;
+      cursor:pointer;
+      color:red;
+    }
+
+    .modal img{
+      width:100%;
+      height:300px;
+      object-fit:cover;
+      border-radius:15px;
+      margin-top:15px;
+    }
+
+    .message{
+      margin-top:15px;
+      font-size:18px;
+      color:#e91e63;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="main">
+
+    <h1>💖 Click Any Heart 💖</h1>
+
+    <div class="heart h1" onclick="openGallery('12.jpeg','Your care means everything 💙')">💙</div>
+    <div class="heart h2" onclick="openGallery('2.jpeg','Your smile makes everything brighter 💜')">💜</div>
+    <div class="heart h3" onclick="openGallery('3.jpeg','Thank you for everything ❤️')">❤️</div>
+    <div class="heart h4" onclick="openGallery('11.jpeg','You are deeply loved 💛')">💛</div>
+    <div class="heart h5" onclick="openGallery('5.jpeg','Life shines because of you 💚')">💚</div>
+    <div class="heart h6" onclick="openGallery('10.jpg','You make life beautiful 💖')">💖</div>
+    <div class="heart h7" onclick="openGallery('7.JPG','You are truly special 🧡')">🧡</div>
+    <div class="heart h8" onclick="openGallery('8.jpg','Thank you for endless love 🤍')">🤍</div>
+
+  </div>
+
+  <!-- ✅ SMALL HOME BOX AT BOTTOM -->
+  <div class="home-box">
+    🌸 Back to Home
+    <br>
+    <a href="index.html">Go</a>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal" id="galleryModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeGallery()">&times;</span>
+      <h2>💖 Special Memory 💖</h2>
+      <img id="popupImage">
+      <p class="message" id="popupMessage"></p>
+    </div>
+  </div>
+
+  <script>
+    function openGallery(img,msg){
+      document.getElementById("galleryModal").style.display="flex";
+      document.getElementById("popupImage").src=img;
+      document.getElementById("popupMessage").innerText=msg;
+    }
+
+    function closeGallery(){
+      document.getElementById("galleryModal").style.display="none";
+    }
+
+    window.onclick=function(e){
+      const modal=document.getElementById("galleryModal");
+      if(e.target===modal){
+        modal.style.display="none";
+      }
+    }
+  </script>
+
+</body>
+</html>

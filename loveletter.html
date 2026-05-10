@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0" />
+
+  <title>
+    Happy Mother's Day 💖
+  </title>
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com" />
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --rose:#e8537a;
+      --cream:#fff5f7;
+      --text:#2d1b2e;
+    }
+
+    body{
+      font-family:'Lato',sans-serif;
+      background:var(--cream);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    /* ================= SECTION ================= */
+
+    section{
+      padding:80px 20px;
+    }
+
+    .section-wrapper{
+      max-width:1100px;
+      margin:auto;
+    }
+
+    .section-label{
+      text-align:center;
+      letter-spacing:3px;
+      color:#e91e63;
+      margin-bottom:10px;
+      text-transform:uppercase;
+      font-size:14px;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:50px;
+      margin-bottom:20px;
+      font-family:'Playfair Display',serif;
+    }
+
+    .section-title em{
+      color:#e91e63;
+      font-style:italic;
+    }
+
+    .section-sub{
+      text-align:center;
+      max-width:700px;
+      margin:auto;
+      color:#666;
+      line-height:1.8;
+      margin-bottom:50px;
+    }
+
+    /* ================= LETTER CARD ================= */
+
+    .letter-card{
+      background:white;
+      padding:50px;
+      border-radius:25px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.1);
+      max-width:850px;
+      margin:auto;
+      position:relative;
+    }
+
+    .letter-heart{
+      font-size:60px;
+      display:block;
+      text-align:center;
+      margin-bottom:20px;
+    }
+
+    .letter-card h2{
+      text-align:center;
+      margin-bottom:30px;
+      color:#e91e63;
+      font-size:38px;
+      font-family:'Dancing Script',cursive;
+    }
+
+    .letter-body{
+      font-size:18px;
+      line-height:2;
+      color:#444;
+    }
+
+    .letter-sig{
+      text-align:right;
+      margin-top:30px;
+      font-size:22px;
+      color:#e91e63;
+      font-family:'Dancing Script',cursive;
+    }
+
+    /* ================= GIFT SECTION ================= */
+
+    .gifts-row{
+      display:grid;
+      grid-template-columns:
+      repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .gift-box{
+      background:white;
+      border-radius:20px;
+      padding:35px 25px;
+      text-align:center;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .gift-box:hover{
+      transform:translateY(-10px);
+    }
+
+    .gift-box.opened{
+      background:#ffe4ec;
+    }
+
+    .box-icon{
+      font-size:60px;
+      display:block;
+      margin-bottom:20px;
+    }
+
+    .gift-box h3{
+      color:#e91e63;
+      margin-bottom:15px;
+      font-size:28px;
+    }
+
+    .gift-box p{
+      color:#555;
+      line-height:1.7;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer{
+      background:#e91e63;
+      color:white;
+      text-align:center;
+      padding:30px 20px;
+      margin-top:50px;
+    }
+
+    footer p{
+      line-height:1.8;
+    }
+
+    /* ================= OVERLAY ================= */
+
+    #overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.7);
+      display:none;
+      z-index:999;
+    }
+
+    .gift-msg{
+      position:fixed;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      background:white;
+      width:90%;
+      max-width:500px;
+      padding:40px;
+      border-radius:25px;
+      text-align:center;
+      z-index:1000;
+      display:none;
+      animation:popup 0.4s ease;
+    }
+
+    @keyframes popup{
+
+      from{
+        transform:translate(-50%,-50%) scale(0.7);
+        opacity:0;
+      }
+
+      to{
+        transform:translate(-50%,-50%) scale(1);
+        opacity:1;
+      }
+    }
+
+    .gift-msg-icon{
+      font-size:70px;
+      display:block;
+      margin-bottom:20px;
+    }
+
+    .gift-msg h3{
+      color:#e91e63;
+      margin-bottom:15px;
+      font-size:35px;
+    }
+
+    .gift-msg p{
+      line-height:1.8;
+      color:#444;
+      margin-bottom:25px;
+    }
+
+    .gift-msg button{
+      border:none;
+      background:#e91e63;
+      color:white;
+      padding:12px 25px;
+      border-radius:30px;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    /* ================= TOAST ================= */
+
+    #toast{
+      position:fixed;
+      bottom:20px;
+      left:50%;
+      transform:translateX(-50%);
+      background:#e91e63;
+      color:white;
+      padding:15px 30px;
+      border-radius:30px;
+      display:none;
+      z-index:2000;
+    }
+
+    /* ================= WIN OVERLAY ================= */
+
+    #win-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.8);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      z-index:2000;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+
+    .win-icon{
+      font-size:80px;
+      margin-bottom:20px;
+    }
+
+    .btn-primary{
+      display:inline-block;
+      padding:15px 35px;
+      background:#ff9800;
+      color:#222;
+      border:none;
+      border-radius:40px;
+      cursor:pointer;
+      font-weight:bold;
+      margin-top:20px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:768px){
+
+      .section-title{
+        font-size:38px;
+      }
+
+      .letter-card{
+        padding:30px;
+      }
+
+      .letter-card h2{
+        font-size:30px;
+      }
+
+      .letter-body{
+        font-size:16px;
+      }
+    }
+
+    /* ================= HOME BOX ================= */
+
+.home-box {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+  padding: 12px 18px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  text-align: center;
+  z-index: 10000;
+  transition: 0.3s;
+}
+
+.home-box:hover {
+  transform: scale(1.05);
+}
+
+.home-box-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 6px;
+  font-family: Arial, sans-serif;
+}
+
+.home-box a {
+  display: inline-block;
+  text-decoration: none;
+  background: white;
+  color: #e91e63;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.home-box a:hover {
+  background: #ffe0e6;
+}
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ================= LOVE LETTER ================= -->
+
+  <section id="letter-section">
+
+    <div class="section-wrapper">
+
+      <p class="section-label">
+        From The Heart
+      </p>
+
+      <h2 class="section-title">
+        A Letter For <em>Mom</em>
+      </h2>
+
+      <div class="letter-card">
+
+        <span class="letter-heart">
+          💖
+        </span>
+
+        <h2>
+          Dearest Mom,
+        </h2>
+
+        <div class="letter-body">
+
+          <p>
+            If I could give you one thing in life,
+            I'd give you the ability to see yourself
+            through my eyes — only then would you
+            realize how special you are to me.
+          </p>
+
+          <br />
+
+          <p>
+            You are the reason I believe in goodness.
+            Your laughter is my favorite sound.
+            Your voice is my safe place.
+            The way you love — quietly, fiercely,
+            endlessly — has shaped everything I am.
+          </p>
+
+          <br />
+
+          <p>
+            Thank you for every sacrifice,
+            every sleepless night,
+            every hug,
+            and every smile.
+          </p>
+
+          <br />
+
+          <p>
+            No words can truly describe
+            how much I love you.
+          </p>
+
+        </div>
+
+        <p class="letter-sig">
+          With all my love ❤️
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer>
+
+    <p>
+      Made with infinite love 💖
+      for the most wonderful mother
+      in the universe 🌸
+    </p>
+
+  </footer>
+
+  <!-- HOME BOX -->
+<div class="home-box">
+  <div class="home-box-title">🏠 Home</div>
+  <a href="index.html">Go Back</a>
+</div>
+
+</html>

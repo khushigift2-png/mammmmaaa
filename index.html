@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0" />
+
+  <title>
+    Happy Mother's Day 💖
+  </title>
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com" />
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --rose:#e8537a;
+      --gold:#f0b943;
+      --cream:#fff5f7;
+      --text-dark:#2d1b2e;
+      --text-mid:#5a3d5c;
+    }
+
+    body{
+      font-family:'Lato',sans-serif;
+      background:var(--cream);
+      color:var(--text-dark);
+      overflow-x:hidden;
+    }
+
+    /* ================= HERO SECTION ================= */
+
+    #hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:40px;
+
+      background:
+      linear-gradient(
+        135deg,
+        #2d1b2e 0%,
+        #5a1a4a 30%,
+        #8b2252 60%,
+        #c0395a 100%
+      );
+    }
+
+    .hero-content{
+      max-width:900px;
+    }
+
+    .hero-title{
+      font-family:'Playfair Display',serif;
+      font-size:60px;
+      color:white;
+      margin-bottom:20px;
+    }
+
+    .hero-title span{
+      color:var(--gold);
+    }
+
+    .hero-subtitle{
+      font-family:'Dancing Script',cursive;
+      font-size:35px;
+      color:#ffd1dc;
+      margin-bottom:20px;
+    }
+
+    .hero-desc{
+      color:white;
+      line-height:1.8;
+      margin-bottom:40px;
+      font-size:18px;
+    }
+
+    /* ================= BUTTON ================= */
+
+    .btn-primary{
+      display:inline-block;
+      padding:15px 35px;
+      background:linear-gradient(
+        135deg,
+        var(--gold),
+        #ff9800
+      );
+      color:#222;
+      text-decoration:none;
+      border-radius:40px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-4px);
+    }
+
+    /* ================= BOX SECTION ================= */
+
+    .box-section{
+      padding:80px 20px;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:45px;
+      margin-bottom:50px;
+      font-family:'Playfair Display',serif;
+      color:#e91e63;
+    }
+
+    /* ================= BOX GRID ================= */
+
+    .box-grid{
+      max-width:1100px;
+      margin:auto;
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(250px,1fr));
+
+      gap:30px;
+    }
+
+    /* ================= BOX ================= */
+
+    .gift-box{
+      background:white;
+      padding:35px 25px;
+      border-radius:20px;
+      text-align:center;
+
+      box-shadow:
+      0 10px 25px rgba(0,0,0,0.1);
+
+      transition:0.3s;
+    }
+
+    .gift-box:hover{
+      transform:translateY(-10px);
+    }
+
+    .gift-icon{
+      font-size:60px;
+      margin-bottom:20px;
+    }
+
+    .gift-title{
+      font-size:28px;
+      margin-bottom:15px;
+      color:#e91e63;
+    }
+
+    .gift-text{
+      color:var(--text-mid);
+      line-height:1.7;
+      margin-bottom:25px;
+    }
+
+    /* ================= LINK BUTTON ================= */
+
+    .gift-link{
+      display:inline-block;
+      padding:12px 25px;
+      background:#e91e63;
+      color:white;
+      text-decoration:none;
+      border-radius:30px;
+      transition:0.3s;
+    }
+
+    .gift-link:hover{
+      background:#c2185b;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:768px){
+
+      .hero-title{
+        font-size:42px;
+      }
+
+      .hero-subtitle{
+        font-size:28px;
+      }
+
+      .section-title{
+        font-size:35px;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ================= HERO ================= -->
+
+  <section id="hero">
+
+    <div class="hero-content">
+
+      <h1 class="hero-title">
+        Happy Mother's Day <span>Mom</span>
+      </h1>
+
+      <div class="hero-subtitle">
+        You Are My Biggest Blessing 💖
+      </div>
+
+      <p class="hero-desc">
+        Thank you for your endless love,
+        care, support, and sacrifices.
+        This little surprise is specially
+        made for you.
+      </p>
+
+      <a href="#gifts"
+         class="btn-primary">
+         Open Gifts 🎁
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- ================= GIFT BOX SECTION ================= -->
+
+  <section class="box-section" id="gifts">
+
+    <h2 class="section-title">
+      Special Gifts For Mom 💝
+    </h2>
+
+    <div class="box-grid">
+
+      <!-- BOX 1 -->
+
+      <div class="gift-box">
+
+        <div class="gift-icon">
+          🤩
+        </div>
+
+        <h3 class="gift-title">
+          Tribute
+        </h3>
+
+        <p class="gift-text">
+          You are the most amazing person in my life.
+          Let me tell you some reasons why you are so special.
+        </p>
+
+        <a href="tribute.html"
+          
+           class="gift-link">
+           Open Gift
+        </a>
+
+      </div>
+
+      <!-- BOX 2 -->
+
+      <div class="gift-box">
+
+        <div class="gift-icon">
+          🥰
+        </div>
+
+        <h3 class="gift-title">
+          My Love
+        </h3>
+
+        <p class="gift-text">
+         Your love is the greatest gift
+         god could give me in this life
+        </p>
+
+        <a href="main.html"
+      
+           class="gift-link">
+           Love mumma
+        </a>
+
+      </div>
+
+      <!-- BOX 3 -->
+
+      <div class="gift-box">
+
+        <div class="gift-icon">
+          📸
+        </div>
+
+        <h3 class="gift-title">
+          Memory Gallery
+        </h3>
+
+        <p class="gift-text">
+          A collection of our happiest
+          memories together.
+        </p>
+
+        <a href="photo.html"
+           class="gift-link">
+           View Photos
+        </a>
+
+      </div>
+
+      <!-- BOX 4 -->
+
+      <div class="gift-box">
+
+        <div class="gift-icon">
+          💌
+        </div>
+
+        <h3 class="gift-title">
+          Love Letter
+        </h3>
+
+        <p class="gift-text">
+          A heartfelt message written
+          specially for you.
+        </p>
+
+        <a href="loveletter.html"
+           class="gift-link">
+           Read Letter
+        </a>
+
+      </div>
+
+      <!-- BOX 5 -->
+
+      <div class="gift-box">
+
+        <div class="gift-icon">
+          💖
+        </div>
+
+        <h3 class="gift-title">
+          Endless secret
+        </h3>
+
+        <p class="gift-text">
+        Already know my secret you should 
+        know your's too now 
+        </p>
+
+        <a href="suprise.html"
+          
+           class="gift-link">
+           Secrets
+        </a>
+
+      </div>
+
+      <!-- BOX 6 -->
+
+      <div class="gift-box">
+
+        <div class="gift-icon">
+          🎮
+        </div>
+
+        <h3 class="gift-title">
+          Games
+        </h3>
+
+        <p class="gift-text">
+          Play sweet game made with
+           love only for you
+        </p>
+
+        <a href="game.html"
+          
+           class="gift-link">
+           Play Games
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- NEXT SECTION -->
+
+  <section id="next">
+
+    <div class="section-wrapper">
+
+      
+      <h2 class="section-title">
+        You Are Our <em>World </em><span>Ammeshwari</span>
+      </h2>
+
+      
+
+    </div>
+
+  </section>
+
+</body>
+
+</html>

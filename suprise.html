@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title><h2>Gift Boxes with Fireworks 🎆</h2></title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #2d1b2e, #5a1a4a, #8b2252);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  h2 { margin-top: 40px; }
+
+  .gifts-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 40px auto;
+    max-width: 900px;
+  }
+
+  .gift-box {
+    width: 150px;
+    height: 150px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gift-box:hover {
+    transform: scale(1.05);
+    border-color: gold;
+  }
+
+  .gift-box .icon {
+    font-size: 40px;
+    transition: 0.3s;
+  }
+
+  .gift-box p {
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.8;
+  }
+
+  /* OPEN animation */
+  .gift-box.opened {
+    background: rgba(255, 215, 0, 0.15);
+    border-color: gold;
+  }
+
+  .gift-box.opened .icon {
+    transform: scale(1.5) rotate(10deg);
+  }
+
+  /* FIREWORK */
+  .firework {
+    position: fixed;
+    top: -20px;
+    width: 8px;
+    height: 14px;
+    border-radius: 3px;
+    opacity: 0;
+    z-index: 9999;
+    animation: fall 2.5s linear forwards;
+  }
+
+  @keyframes fall {
+    0% {
+      transform: translateY(0) rotate(0);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(110vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+
+  /* POPUP */
+  #overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    z-index: 10;
+  }
+
+  .popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    color: black;
+    padding: 25px;
+    border-radius: 20px;
+    width: 300px;
+    text-align: center;
+    z-index: 11;
+    transition: 0.3s;
+  }
+
+  .popup.show {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .popup .emoji {
+    font-size: 50px;
+  }
+
+  .popup button {
+    margin-top: 15px;
+    padding: 8px 18px;
+    border: none;
+    background: #e8537a;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+
+  /* ================= HOME BOX ================= */
+
+.home-box {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+  padding: 12px 18px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  text-align: center;
+  z-index: 10000;
+  transition: 0.3s;
+}
+
+.home-box:hover {
+  transform: scale(1.05);
+}
+
+.home-box-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 6px;
+  font-family: Arial, sans-serif;
+}
+
+.home-box a {
+  display: inline-block;
+  text-decoration: none;
+  background: white;
+  color: #e91e63;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.home-box a:hover {
+  background: #ffe0e6;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>🎁 Gift Boxes with Fireworks 🎆</h2>
+<p>Click a box to open it and see fireworks!</p>
+
+<div class="gifts-row" id="giftRow"></div>
+
+<div id="overlay" onclick="closePopup()"></div>
+
+<div class="popup" id="popup">
+  <div class="emoji" id="popupIcon"></div>
+  <h3 id="popupTitle"></h3>
+  <p id="popupText"></p>
+  <button onclick="closePopup()">Close 💖</button>
+</div>
+
+<script>
+const GIFTS = [
+  { icon: "🌹", title: "Roses", text: "A garden of love just for you." },
+  { icon: "⭐", title: "Star", text: "You light up my world." },
+  { icon: "🍰", title: "Sweetness", text: "Your love is the sweetest." },
+  { icon: "🎵", title: "Song", text: "You are my favorite melody." },
+  { icon: "🌙", title: "Moon", text: "You watch over me always." },
+  { icon: "🦋", title: "Freedom", text: "You gave me wings to fly." }
+];
+
+const colors = ["#ff4d6d", "#ffd166", "#06d6a0", "#4cc9f0", "#c77dff", "#ff9f1c"];
+
+const giftRow = document.getElementById("giftRow");
+
+GIFTS.forEach(g => {
+  const box = document.createElement("div");
+  box.className = "gift-box";
+
+  box.innerHTML = `
+    <div class="icon">${g.icon}</div>
+    <p>Open Me</p>
+  `;
+
+  box.onclick = () => {
+    box.classList.add("opened");
+    showPopup(g);
+    launchFireworks();
+  };
+
+  giftRow.appendChild(box);
+});
+
+/* POPUP */
+function showPopup(g) {
+  document.getElementById("popupIcon").textContent = g.icon;
+  document.getElementById("popupTitle").textContent = g.title;
+  document.getElementById("popupText").textContent = g.text;
+
+  document.getElementById("popup").classList.add("show");
+  document.getElementById("overlay").style.display = "block";
+}
+
+function closePopup() {
+  document.getElementById("popup").classList.remove("show");
+  document.getElementById("overlay").style.display = "none";
+}
+
+/* 🎆 FIREWORKS FROM TOP */
+function launchFireworks() {
+  for (let i = 0; i < 40; i++) {
+    const fw = document.createElement("div");
+    fw.className = "firework";
+
+    fw.style.left = Math.random() * 100 + "vw";
+    fw.style.background = colors[Math.floor(Math.random() * colors.length)];
+    fw.style.width = (6 + Math.random() * 6) + "px";
+    fw.style.height = (10 + Math.random() * 10) + "px";
+    fw.style.animationDuration = (2 + Math.random() * 2) + "s";
+
+    document.body.appendChild(fw);
+
+    setTimeout(() => fw.remove(), 4000);
+  }
+}
+</script>
+
+<!-- HOME BOX -->
+<div class="home-box">
+  <div class="home-box-title">🏠 Home</div>
+  <a href="index.html">Go Back</a>
+</div>
+
+</body>
+</html>

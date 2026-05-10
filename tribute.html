@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Mother's Day Tribute</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #fff0f5, #ffe4ec);
+    overflow-x: hidden;
+    color: #333;
+  }
+
+  #tribute {
+    padding: 80px 20px;
+  }
+
+  .section-wrapper {
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .section-label {
+    text-align: center;
+    color: #e91e63;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 48px;
+    color: #e91e63;
+    margin-bottom: 15px;
+  }
+
+  .section-title em {
+    color: #ff4081;
+    font-style: normal;
+  }
+
+  .section-sub {
+    text-align: center;
+    color: #666;
+    font-size: 18px;
+    margin-bottom: 60px;
+    line-height: 1.6;
+  }
+
+  /* GRID */
+  .tribute-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+  }
+
+  /* CARD */
+  .tribute-card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transition: 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tribute-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(to right, #ff4081, #e91e63);
+    transition: 0.5s;
+  }
+
+  .tribute-card:hover::before {
+    left: 0;
+  }
+
+  .tribute-card:hover {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  }
+
+  .tribute-icon {
+    font-size: 55px;
+    display: block;
+    margin-bottom: 18px;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .tribute-card h3 {
+    color: #e91e63;
+    font-size: 24px;
+    margin-bottom: 15px;
+  }
+
+  .tribute-card p {
+    color: #555;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* FLOATING HEARTS */
+  .heart {
+    position: fixed;
+    bottom: -20px;
+    color: rgba(233, 30, 99, 0.6);
+    animation: floatUp linear forwards;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes floatUp {
+    to {
+      transform: translateY(-110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* HOME BOX */
+  .home-box {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: white;
+    padding: 10px 14px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    text-align: center;
+    z-index: 1000;
+  }
+
+  .home-box a {
+    text-decoration: none;
+    color: #e91e63;
+    font-weight: bold;
+    font-size: 13px;
+  }
+
+  .home-box:hover {
+    transform: scale(1.05);
+    transition: 0.3s;
+  }
+
+  @media(max-width:768px) {
+    .section-title {
+      font-size: 34px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+    }
+
+    .tribute-card {
+      padding: 30px 20px;
+    }
+  }
+
+</style>
+</head>
+
+<body>
+
+<section id="tribute">
+
+  <div class="section-wrapper">
+
+    <p class="section-label reveal">Why You Are Amazing</p>
+
+    <h2 class="section-title reveal">
+      Everything You Are, <em>Mom</em>
+    </h2>
+
+    <p class="section-sub reveal">
+      There are no words grand enough, but here are a few truths we hold dear.
+    </p>
+
+    <div class="tribute-grid">
+
+      <div class="tribute-card reveal">
+        <span class="tribute-icon">💪</span>
+        <h3>Strongest Person</h3>
+        <p>You carry the weight of the world with a smile.</p>
+      </div>
+
+      <div class="tribute-card reveal">
+        <span class="tribute-icon">🌟</span>
+        <h3>Our Guiding Star</h3>
+        <p>Your love always leads us home.</p>
+      </div>
+
+      <div class="tribute-card reveal">
+        <span class="tribute-icon">🤗</span>
+        <h3>Warmest Embrace</h3>
+        <p>Your hug makes everything better.</p>
+      </div>
+
+      <div class="tribute-card reveal">
+        <span class="tribute-icon">🍳</span>
+        <h3>Best Chef Ever</h3>
+        <p>No one cooks with love like you.</p>
+      </div>
+
+      <div class="tribute-card reveal">
+        <span class="tribute-icon">📚</span>
+        <h3>First Teacher</h3>
+        <p>You taught us everything in life.</p>
+      </div>
+
+      <div class="tribute-card reveal">
+        <span class="tribute-icon">👑</span>
+        <h3>Our Queen</h3>
+        <p>You rule our hearts forever.</p>
+      </div>
+
+      <div class="tribute-card reveal">
+        <span class="tribute-icon">🛡️</span>
+        <h3>Safe Haven</h3>
+        <p>You are our protection and peace.</p>
+      </div>
+
+      <div class="tribute-card reveal">
+        <span class="tribute-icon">💖</span>
+        <h3>Heart of Gold</h3>
+        <p>Your love inspires us every day.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- HOME BUTTON -->
+<div class="home-box">
+  <a href="index.html">🏠 Go to Home</a>
+</div>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.2 });
+
+reveals.forEach(el => observer.observe(el));
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = '💖';
+
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+  heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 600);
+</script>
+
+</body>
+</html>
